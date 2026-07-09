@@ -1,0 +1,1384 @@
+{% extends "base.html" %}
+
+{% block title %}
+404 - Calorie Rescue | Calorie Tracker
+{% endblock %}
+
+
+{% block content %}
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+    overflow-x: hidden;
+}
+
+
+/* Main area */
+
+.rescue-wrapper {
+
+    min-height: 85vh;
+
+    text-align:center;
+
+    padding:25px;
+
+    font-family: Arial, sans-serif;
+
+}
+
+
+
+/* Header */
+
+.rescue-wrapper h1 {
+
+    font-size:40px;
+
+    margin-bottom:5px;
+
+}
+
+
+.rescue-wrapper h2 {
+
+    color:#27ae60;
+
+}
+
+
+
+
+/* Stats */
+
+.stats {
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:15px;
+
+    margin:20px;
+
+}
+
+
+.stat-card {
+
+    background:white;
+
+    padding:12px 25px;
+
+    border-radius:18px;
+
+    box-shadow:
+    0 5px 20px rgba(0,0,0,0.12);
+
+    font-size:18px;
+
+    font-weight:bold;
+
+}
+
+
+
+
+/* Game area */
+
+
+.game-area {
+
+
+    position:relative;
+
+
+    width:800px;
+
+
+    max-width:95%;
+
+
+    height:450px;
+
+
+    margin:20px auto;
+
+
+    overflow:hidden;
+
+
+    border-radius:30px;
+
+
+    background:
+    linear-gradient(
+    skyblue,
+    #dfffe0
+    );
+
+
+    border:4px solid #2c3e50;
+
+
+}
+
+
+
+/* Animated clouds */
+
+
+.cloud {
+
+
+    position:absolute;
+
+
+    font-size:70px;
+
+
+    opacity:.8;
+
+
+    animation:
+    cloudMove 25s linear infinite;
+
+
+}
+
+
+
+.cloud.one {
+
+    top:40px;
+
+}
+
+
+
+.cloud.two {
+
+    top:120px;
+
+    animation-duration:35s;
+
+}
+
+
+
+@keyframes cloudMove {
+
+
+    from {
+
+        left:-150px;
+
+    }
+
+
+    to {
+
+        left:900px;
+
+    }
+
+
+}
+
+
+
+
+/* Sun */
+
+.sun {
+
+
+    position:absolute;
+
+
+    right:40px;
+
+
+    top:30px;
+
+
+    font-size:80px;
+
+
+    animation:
+    sunPulse 4s infinite;
+
+
+}
+
+
+
+@keyframes sunPulse {
+
+
+    50% {
+
+        transform:scale(1.1);
+
+    }
+
+
+}
+
+
+
+/* Ground */
+
+
+.ground {
+
+
+    position:absolute;
+
+
+    bottom:0;
+
+
+    width:100%;
+
+
+    height:70px;
+
+
+    background:
+    linear-gradient(
+    #7ed957,
+    #4caf50
+    );
+
+
+}
+
+
+
+
+
+/* Player */
+
+
+.player {
+
+
+    position:absolute;
+
+
+    bottom:55px;
+
+
+    left:370px;
+
+
+    font-size:60px;
+
+
+    transition:
+    left .15s linear;
+
+
+    z-index:5;
+
+
+}
+
+
+
+
+/* Basket */
+
+
+.basket {
+
+
+    position:absolute;
+
+
+    bottom:20px;
+
+
+    left:340px;
+
+
+    width:120px;
+
+
+    height:55px;
+
+
+    font-size:55px;
+
+
+    z-index:5;
+
+
+}
+
+
+
+
+/* Food items */
+
+
+.food {
+
+
+    position:absolute;
+
+
+    top:-60px;
+
+
+    font-size:42px;
+
+
+    z-index:3;
+
+
+}
+
+
+
+
+/* Floating effect */
+
+
+.float {
+
+
+    animation:
+
+    floatAnimation 3s ease-in-out infinite;
+
+
+}
+
+
+
+@keyframes floatAnimation {
+
+
+    50% {
+
+        transform:
+        translateY(-15px);
+
+    }
+
+
+}
+
+
+
+
+/* Messages */
+
+
+.message {
+
+
+    font-size:24px;
+
+
+    font-weight:bold;
+
+
+    margin:15px;
+
+
+    min-height:30px;
+
+
+}
+
+
+
+
+
+/* buttons */
+
+
+button {
+
+
+    border:none;
+
+
+    padding:12px 25px;
+
+
+    margin:8px;
+
+
+    border-radius:12px;
+
+
+    background:#3498db;
+
+
+    color:white;
+
+
+    font-size:18px;
+
+
+    cursor:pointer;
+
+
+    transition:.2s;
+
+
+}
+
+
+
+button:hover {
+
+
+    transform:
+    scale(1.08);
+
+
+}
+
+
+
+
+
+/* Mobile controls */
+
+
+.mobile-controls button {
+
+
+    font-size:28px;
+
+
+    padding:8px 25px;
+
+
+}
+
+
+
+</style>
+
+<div class="rescue-wrapper">
+
+
+<h1>
+😕 404 - Page Not Found
+</h1>
+
+
+<h2>
+🥗 Calorie Rescue Mission
+</h2>
+
+
+<p>
+This page disappeared! Rescue healthy foods and avoid junk food!
+</p>
+
+
+
+<div class="stats">
+
+
+<div class="stat-card">
+🍎 Score:
+<span id="score">
+0
+</span>
+</div>
+
+
+
+<div class="stat-card">
+🔥 Combo:
+<span id="combo">
+0
+</span>
+</div>
+
+
+
+<div class="stat-card">
+❤️ Health:
+<span id="health">
+5
+</span>
+</div>
+
+
+
+<div class="stat-card">
+🏆 Best:
+<span id="best">
+0
+</span>
+</div>
+
+
+
+<div class="stat-card">
+⭐ Level:
+<span id="level">
+1
+</span>
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="game-area" id="gameArea">
+
+
+<div class="cloud one">
+☁️
+</div>
+
+
+<div class="cloud two">
+☁️
+</div>
+
+
+
+<div class="sun">
+☀️
+</div>
+
+
+
+
+<div class="player" id="player">
+
+🏃
+
+</div>
+
+
+
+<div class="basket" id="basket">
+
+🧺
+
+</div>
+
+
+
+
+<div class="ground">
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="message" id="message">
+
+Catch healthy foods! Avoid junk food!
+
+</div>
+
+
+
+
+
+
+<div class="mobile-controls">
+
+
+<button onclick="moveLeft()">
+⬅️
+</button>
+
+
+<button onclick="moveRight()">
+➡️
+</button>
+
+
+</div>
+
+
+
+
+
+<button onclick="restartGame()">
+
+Restart Game
+
+</button>
+
+
+
+<a href="/">
+
+<button>
+
+Go Home
+
+</button>
+
+</a>
+
+
+
+</div>
+
+<script>
+
+
+const gameArea =
+document.getElementById("gameArea");
+
+
+const basket =
+document.getElementById("basket");
+
+
+const player =
+document.getElementById("player");
+
+
+const scoreText =
+document.getElementById("score");
+
+
+const comboText =
+document.getElementById("combo");
+
+
+const healthText =
+document.getElementById("health");
+
+
+const bestText =
+document.getElementById("best");
+
+
+const levelText =
+document.getElementById("level");
+
+
+const message =
+document.getElementById("message");
+
+
+
+
+let basketX = 340;
+
+
+let score = 0;
+
+let combo = 0;
+
+let health = 5;
+
+let level = 1;
+
+
+let gameRunning = true;
+
+
+let fallSpeed = 1.8;
+
+
+let foods = [];
+
+
+
+
+
+let best =
+localStorage.getItem("calorieRescueBest") || 0;
+
+
+bestText.innerHTML = best;
+
+
+
+
+
+
+const foodItems = [
+
+
+{
+emoji:"🍎",
+points:10,
+health:true
+},
+
+
+{
+emoji:"🍌",
+points:10,
+health:true
+},
+
+
+{
+emoji:"🍓",
+points:15,
+health:true
+},
+
+
+{
+emoji:"🍊",
+points:15,
+health:true
+},
+
+
+{
+emoji:"🥕",
+points:20,
+health:true
+},
+
+
+{
+emoji:"🥦",
+points:20,
+health:true
+},
+
+
+{
+emoji:"🥑",
+points:20,
+health:true
+},
+
+
+
+{
+emoji:"🍔",
+points:-10,
+health:false
+},
+
+
+{
+emoji:"🍕",
+points:-10,
+health:false
+},
+
+
+{
+emoji:"🍟",
+points:-15,
+health:false
+},
+
+
+{
+emoji:"🍩",
+points:-10,
+health:false
+},
+
+
+{
+emoji:"🍫",
+points:-15,
+health:false
+},
+
+
+{
+emoji:"🥤",
+points:-10,
+health:false
+}
+
+
+];
+
+
+
+
+
+
+
+
+
+function createFood(){
+
+
+
+if(!gameRunning)
+return;
+
+
+
+
+let item =
+foodItems[
+Math.floor(
+Math.random()*foodItems.length
+)
+];
+
+
+
+let food =
+document.createElement("div");
+
+
+
+food.className="food float";
+
+
+
+food.innerHTML =
+item.emoji;
+
+
+
+let x =
+Math.random()*730;
+
+
+
+food.style.left =
+x+"px";
+
+
+
+gameArea.appendChild(food);
+
+
+
+foods.push({
+
+element:food,
+
+y:-50,
+
+data:item,
+
+x:x
+
+});
+
+
+}
+
+
+
+
+
+
+
+
+function gameLoop(){
+
+
+
+if(!gameRunning)
+return;
+
+
+
+
+
+foods.forEach((food,index)=>{
+
+
+
+food.y += fallSpeed;
+
+
+
+food.element.style.top =
+food.y+"px";
+
+
+
+
+
+let foodX =
+food.x;
+
+
+
+let basketLeft =
+basket.offsetLeft;
+
+
+
+
+if(
+
+food.y > 330 &&
+
+foodX > basketLeft-50 &&
+
+foodX < basketLeft+120
+
+){
+
+
+
+collectFood(food,index);
+
+
+
+}
+
+
+
+
+if(food.y > 450){
+
+
+if(food.data.health){
+
+health--;
+
+combo=0;
+
+
+message.innerHTML=
+"Missed healthy food 😢";
+
+
+}
+
+
+else{
+
+
+combo++;
+
+}
+
+
+food.element.remove();
+
+
+foods.splice(index,1);
+
+
+
+updateStats();
+
+
+}
+
+
+
+
+
+});
+
+
+
+requestAnimationFrame(gameLoop);
+
+
+}
+
+
+
+
+
+
+
+
+function collectFood(food,index){
+
+
+
+if(food.data.health){
+
+
+score += food.data.points;
+
+
+combo++;
+
+
+message.innerHTML =
+"✨ Healthy choice! +"
++
+food.data.points;
+
+
+if(combo%5===0){
+
+
+score+=20;
+
+
+message.innerHTML =
+"🔥 Combo Bonus +20";
+
+
+}
+
+
+}
+
+
+
+else{
+
+
+score += food.data.points;
+
+
+health--;
+
+
+combo=0;
+
+
+message.innerHTML =
+"⚠️ Junk food penalty";
+
+
+}
+
+
+
+
+food.element.remove();
+
+
+
+foods.splice(index,1);
+
+
+
+updateStats();
+
+
+
+}
+
+
+
+
+
+
+function updateStats(){
+
+
+scoreText.innerHTML =
+score;
+
+
+comboText.innerHTML =
+combo;
+
+
+healthText.innerHTML =
+health;
+
+
+bestText.innerHTML =
+best;
+
+
+levelText.innerHTML =
+level;
+
+
+if(score > best){
+
+
+best=score;
+
+
+localStorage.setItem(
+"calorieRescueBest",
+best
+);
+
+
+}
+
+
+
+if(score>100){
+
+level=2;
+
+}
+
+
+
+if(score>250){
+
+level=3;
+
+}
+
+
+
+
+if(health<=0){
+
+
+gameOver();
+
+
+}
+
+
+}
+function moveLeft(){
+
+
+basketX -= 45;
+
+
+if(basketX < 0){
+
+basketX = 0;
+
+}
+
+
+basket.style.left =
+basketX + "px";
+
+
+player.style.left =
+(basketX + 25) + "px";
+
+
+}
+
+
+
+
+
+
+
+function moveRight(){
+
+
+basketX += 45;
+
+
+if(basketX > 680){
+
+basketX = 680;
+
+}
+
+
+basket.style.left =
+basketX + "px";
+
+
+player.style.left =
+(basketX + 25) + "px";
+
+
+}
+
+
+
+
+
+
+document.addEventListener(
+"keydown",
+function(event){
+
+
+if(event.key === "ArrowLeft"){
+
+moveLeft();
+
+}
+
+
+if(event.key === "ArrowRight"){
+
+moveRight();
+
+}
+
+
+});
+
+
+
+
+
+
+
+
+function gameOver(){
+
+
+gameRunning=false;
+
+
+
+message.innerHTML =
+"💔 Game Over! Foods rescued: "
++
+score;
+
+
+
+}
+
+
+
+
+function restartGame(){
+
+
+
+foods.forEach(
+food => food.element.remove()
+);
+
+
+
+foods=[];
+
+
+score=0;
+
+combo=0;
+
+health=5;
+
+level=1;
+
+
+fallSpeed=1.1;
+
+
+gameRunning=true;
+
+
+
+message.innerHTML =
+"🥗 Rescue mission restarted!";
+
+
+
+updateStats();
+
+
+gameLoop();
+
+
+
+}
+
+
+
+
+
+
+
+
+/* Difficulty increases slowly */
+
+
+setInterval(function(){
+
+
+
+if(gameRunning){
+
+
+
+if(fallSpeed < 4){
+
+
+fallSpeed += 0.15;
+
+
+}
+
+
+
+}
+
+
+
+},8000);
+
+
+
+
+
+
+
+
+/* Create food slowly for easy gameplay */
+
+
+setInterval(function(){
+
+
+
+if(gameRunning){
+
+
+createFood();
+
+
+}
+
+
+
+},1300);
+
+
+
+
+
+
+
+
+/* Start automatically */
+
+
+gameLoop();
+
+
+
+
+
+</script>
+
+
+{% endblock %}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}
+        Calorie Tracker
+        {% endblock %}
+    </title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        Calorie Tracker
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="/" 
+        class="{% if request.path == '/' %}active{% endif %}">
+            Home
+        </a>
+
+
+        <a href="/about"
+        class="{% if request.path == '/about' %}active{% endif %}">
+            About
+        </a>
+
+
+        <a href="/contact"
+        class="{% if request.path == '/contact' %}active{% endif %}">
+            Contact
+        </a>
+
+    </div>
+
+</nav>
+
+
+    {% block content %}
+
+    {% endblock %}
+
+
+    <footer>
+
+        <p>
+            © 2026 Calorie Tracker. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

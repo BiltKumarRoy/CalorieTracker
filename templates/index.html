@@ -1,13 +1,83 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Calorie Tracker</title>
-</head>
-<body>
+{% extends "base.html" %}
 
-    <h1>Welcome to Calorie Tracker</h1>
 
-    <p>My first Flask template is working!</p>
+{% block title %}
+Home - Calorie Tracker
+{% endblock %}
 
-</body>
-</html>
+
+{% block content %}
+
+<div class="container">
+
+    <section class="hero">
+
+        <h1>
+            Track Your Daily Calories
+        </h1>
+
+
+        <p>
+            Build healthy habits by tracking your meals,
+            calories, and daily progress.
+        </p>
+
+
+        <button>
+            Get Started
+        </button>
+
+    </section>
+
+
+    <section class="features">
+
+        <h2>
+            Features
+        </h2>
+
+
+        <div class="feature-card">
+
+            <h3>
+                🍎 Track Calories
+            </h3>
+
+            <p>
+                Log meals and monitor your calorie intake.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <h3>
+                📈 Monitor Progress
+            </h3>
+
+            <p>
+                View your daily and weekly progress.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <h3>
+                💪 Stay Healthy
+            </h3>
+
+            <p>
+                Develop better eating habits over time.
+            </p>
+
+        </div>
+
+
+    </section>
+
+</div>
+
+{% endblock %}
