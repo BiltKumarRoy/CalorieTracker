@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>Food Library</h1>
+
+    <div class="food-grid">
+
+        {% for food in foods %}
+
+        <div class="food-card">
+
+            <h2>{{ food.name }}</h2>
+
+            <p>
+                Calories:
+                {{ food.calories }} kcal
+            </p>
+
+            <p>
+                Category:
+                {{ food.category }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

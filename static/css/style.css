@@ -117,3 +117,27 @@ footer {
     background-color: #3498db;
 
 }
+
+.food-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(200px, 1fr)
+    );
+
+    gap: 20px;
+
+}
+
+
+.food-card {
+
+    padding: 20px;
+
+    border-radius: 10px;
+
+    background-color: #f5f5f5;
+
+}

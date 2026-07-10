@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>Add New Food</h1>
+
+
+    <form method="POST">
+
+
+        <label>
+            Food Name
+        </label>
+
+        <input 
+            type="text"
+            name="name"
+            required
+        >
+
+
+        <label>
+            Calories
+        </label>
+
+        <input
+            type="number"
+            name="calories"
+            required
+        >
+
+
+        <label>
+            Category
+        </label>
+
+        <input
+            type="text"
+            name="category"
+            required
+        >
+
+
+        <button type="submit">
+            Add Food
+        </button>
+
+
+    </form>
+
+
+</div>
+
+{% endblock %}
