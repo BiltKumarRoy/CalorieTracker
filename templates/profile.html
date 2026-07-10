@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Profile</h1>
+
+<p>
+    Username:
+    {{ current_user.username }}
+</p>
+
+<p>
+    Email:
+    {{ current_user.email }}
+</p>
+
+<p>
+    Account Created:
+    {{ current_user.created_at }}
+</p>
+
+<p>
+    Foods Added:
+    {{ food_count }}
+</p>
+
+{% endblock %}

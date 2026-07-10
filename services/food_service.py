@@ -8,12 +8,13 @@ def get_all_foods():
 
 
 
-def add_food(name, calories, category):
+def add_food(name, calories, category, user_id):
 
     new_food = Food(
         name=name,
         calories=calories,
-        category=category
+        category=category,
+        user_id=user_id
     )
 
     db.session.add(new_food)
