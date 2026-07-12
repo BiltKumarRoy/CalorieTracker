@@ -33,8 +33,11 @@ class User(db.Model, UserMixin):
         default=datetime.utcnow
     )
 
-    foods = db.relationship(
-    "Food",
-    backref="user",
+
+
+
+    calorie_entries = db.relationship(
+    "CalorieEntry",
+    back_populates="user",
     lazy=True
 )

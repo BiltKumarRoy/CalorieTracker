@@ -1,3 +1,7 @@
+from datetime import datetime
+
+from services.calorie_service import calculate_nutrition
+
 from flask import Flask, render_template, request, redirect, url_for
 
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -5,6 +9,8 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from database.db import db
 
 from models.user import User
+
+from models.food import Food
 
 from services.food_service import get_all_foods, add_food as create_food
 
@@ -185,9 +191,81 @@ def load_user(user_id):
 
 
 
-@app.route("/add-food", methods=["GET", "POST"])
+@app.route("/add-entry", methods=["GET", "POST"])
 @login_required
-def add_food():
+def add_entry():
+
+    foods = Food.query.all()
+
+    if request.method == "POST":
+
+        food_id = request.form["food_id"]
+
+        meal_type = request.form["meal_type"]
+
+        quantity = float(request.form["quantity"])
+
+        if quantity <= 0:
+            return "Quantity must be greater than zero"
+
+
+    
+        food = Food.query.get(food_id)
+        if not food:
+            return "Food not found"
+
+
+        nutrition = calculate_nutrition(
+            food,
+            quantity
+        )
+
+        calories = nutrition["calories"]
+
+        protein = nutrition["protein"]
+
+        carbs = nutrition["carbs"]
+
+        fat = nutrition["fat"]
+
+        
+
+
+        entry = CalorieEntry(
+
+            user_id=current_user.id,
+
+            food_id=food.id,
+
+            meal_type=meal_type,
+
+            quantity=quantity,
+
+            calories_consumed=calories,
+
+            protein_consumed=protein,
+
+            carbs_consumed=carbs,
+
+            fat_consumed=fat,
+
+            date=datetime.today().date()
+
+        )
+
+
+        db.session.add(entry)
+
+        db.session.commit()
+
+
+        return redirect(url_for("home"))
+
+
+    return render_template(
+        "add_entry.html",
+        foods=foods
+    )
 
     if request.method == "POST":
 
@@ -223,6 +301,138 @@ def add_food():
 
     
 
+
+
+@app.route("/dashboard")
+@login_required
+def dashboard():
+
+    today = datetime.today().date()
+
+    entries = CalorieEntry.query.filter_by(
+        user_id=current_user.id,
+        date=today
+    ).all()
+
+
+    total_calories = sum(
+        entry.calories_consumed
+        for entry in entries
+    )
+
+
+    total_protein = sum(
+        entry.protein_consumed
+        for entry in entries
+    )
+
+
+    total_carbs = sum(
+        entry.carbs_consumed
+        for entry in entries
+    )
+
+
+    total_fat = sum(
+        entry.fat_consumed
+        for entry in entries
+    )
+
+
+    return render_template(
+        "dashboard.html",
+        entries=entries,
+        calories=total_calories,
+        protein=total_protein,
+        carbs=total_carbs,
+        fat=total_fat
+    )
+
+
+
+
+@app.route("/history")
+@login_required
+def history():
+
+    entries = CalorieEntry.query.filter_by(
+        user_id=current_user.id
+    ).order_by(
+        CalorieEntry.date.desc()
+    ).all()
+
+
+    return render_template(
+        "history.html",
+        entries=entries
+    )
+
+
+@app.route("/delete-entry/<int:id>")
+@login_required
+def delete_entry(id):
+
+    entry = CalorieEntry.query.get_or_404(id)
+
+    if entry.user_id != current_user.id:
+        return "Unauthorized"
+
+
+    db.session.delete(entry)
+
+    db.session.commit()
+
+
+    return redirect(url_for("history"))
+
+
+
+@app.route("/edit-entry/<int:id>", methods=["GET", "POST"])
+@login_required
+def edit_entry(id):
+
+    entry = CalorieEntry.query.get_or_404(id)
+
+
+    if entry.user_id != current_user.id:
+        return "Unauthorized"
+
+
+    if request.method == "POST":
+
+        quantity = float(request.form["quantity"])
+
+
+        food = entry.food
+
+
+        nutrition = calculate_nutrition(
+            food,
+            quantity
+        )
+
+
+        entry.quantity = quantity
+
+        entry.calories_consumed = nutrition["calories"]
+
+        entry.protein_consumed = nutrition["protein"]
+
+        entry.carbs_consumed = nutrition["carbs"]
+
+        entry.fat_consumed = nutrition["fat"]
+
+
+        db.session.commit()
+
+
+        return redirect(url_for("history"))
+
+
+    return render_template(
+        "edit_entry.html",
+        entry=entry
+    )
 
 # Start the development server
 if __name__ == "__main__":

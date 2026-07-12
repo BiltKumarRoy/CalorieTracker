@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+
+<h1>Dashboard</h1>
+
+
+<h2>Today's Progress</h2>
+
+
+<div class="card">
+
+<h3>
+Calories
+</h3>
+
+<p>
+{{ calories }} kcal
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>
+Protein
+</h3>
+
+<p>
+{{ protein }} g
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>
+Carbs
+</h3>
+
+<p>
+{{ carbs }} g
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>
+Fat
+</h3>
+
+<p>
+{{ fat }} g
+</p>
+
+</div>
+
+
+<div>
+    Protein:
+    {{ protein }} g
+</div>
+
+
+<div>
+    Carbs:
+    {{ carbs }} g
+</div>
+
+
+<div>
+    Fat:
+    {{ fat }} g
+</div>
+
+
+
+<h2>Today's Meals</h2>
+
+
+{% for entry in entries %}
+
+<p>
+
+{{ entry.meal_type }}
+
+-
+
+{{ entry.food.name }}
+
+-
+
+{{ entry.calories_consumed }} kcal
+
+</p>
+
+
+{% endfor %}
+
+
+
+{% endblock %}

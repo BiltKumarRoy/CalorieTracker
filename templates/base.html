@@ -3,6 +3,8 @@
 
 <head>
 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <meta charset="UTF-8">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -47,13 +49,6 @@
         </a>
 
 
-        <a href="/add-food"
-        class="{% if request.path == '/add-food' %}active{% endif %}">
-            Add Food
-        </a>
-
-
-
 
 
 
@@ -65,14 +60,24 @@
     </a>
 
 
-    <a href="/add-food"
-    class="{% if request.path == '/add-food' %}active{% endif %}">
-        Add Food
+    <a href="/add-entry"
+    class="{% if request.path == '/add-entry' %}active{% endif %}">
+        Add Meal
     </a>
 
 
     <a href="/logout">
         Logout
+    </a>
+
+    <a href="/dashboard"
+    class="{% if request.path == '/dashboard' %}active{% endif %}">
+        Dashboard
+    </a>
+
+    <a href="/history"
+    class="{% if request.path == '/history' %}active{% endif %}">
+        History
     </a>
 
 
@@ -100,9 +105,13 @@
 
 
 
-    {% block content %}
+{% block content %}
 
-    {% endblock %}
+{% endblock %}
+
+
+
+
 
 
     <footer>

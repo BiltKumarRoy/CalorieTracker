@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+
+<h1>Edit Entry</h1>
+
+
+<form method="POST">
+
+
+<label>
+Quantity
+</label>
+
+
+<input
+type="number"
+name="quantity"
+value="{{ entry.quantity }}"
+step="0.1"
+required
+>
+
+
+<button type="submit">
+Update
+</button>
+
+
+</form>
+
+
+{% endblock %}

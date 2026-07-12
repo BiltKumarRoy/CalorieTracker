@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+
+
+<h1>Food History</h1>
+
+
+{% if entries %}
+
+
+{% for entry in entries %}
+
+
+<div>
+
+<h3>
+{{ entry.date }}
+</h3>
+
+
+<p>
+{{ entry.meal_type }}
+</p>
+
+
+<p>
+{{ entry.food.name }}
+</p>
+
+
+<p>
+{{ entry.quantity }}
+serving(s)
+</p>
+
+
+<p>
+{{ entry.calories_consumed }}
+kcal
+</p>
+
+<a href="/delete-entry/{{ entry.id }}">
+    Delete
+</a>
+
+
+<a href="/edit-entry/{{ entry.id }}">
+    Edit
+</a>
+
+
+</div>
+
+
+<hr>
+
+
+{% endfor %}
+
+
+{% else %}
+
+
+<p>
+No food entries found.
+</p>
+
+
+{% endif %}
+
+
+
+{% endblock %}
