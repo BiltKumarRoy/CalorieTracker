@@ -33,11 +33,25 @@ class User(db.Model, UserMixin):
         default=datetime.utcnow
     )
 
+    
+    profile = db.relationship(
+    "UserProfile",
+        backref="user",
+        uselist=False,
+        cascade="all, delete"
+    )
 
+
+    weight_entries = db.relationship(
+    "WeightEntry",
+        backref="user",
+        lazy=True,
+        cascade="all, delete"
+    )
 
 
     calorie_entries = db.relationship(
-    "CalorieEntry",
-    back_populates="user",
-    lazy=True
-)
+        "CalorieEntry",
+        back_populates="user",
+        lazy=True
+    )

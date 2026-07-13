@@ -1,27 +1,146 @@
 {% extends "base.html" %}
 
+
+{% block title %}
+Profile
+{% endblock %}
+
+
+
 {% block content %}
 
-<h1>Profile</h1>
+
+<div class="container">
+
+
+<h1>
+My Profile
+</h1>
+
+
+
+{% if profile %}
+
+
+
+<div class="card">
+
+
+<h2>
+👤 {{ current_user.username }}
+</h2>
+
 
 <p>
-    Username:
-    {{ current_user.username }}
+<strong>
+Age:
+</strong>
+
+{{ profile.age }}
+
+years
+
 </p>
 
-<p>
-    Email:
-    {{ current_user.email }}
-</p>
+
 
 <p>
-    Account Created:
-    {{ current_user.created_at }}
+<strong>
+Height:
+</strong>
+
+{{ profile.height }}
+
+cm
+
 </p>
 
+
+
 <p>
-    Foods Added:
-    {{ food_count }}
+<strong>
+Activity Level:
+</strong>
+
+{{ profile.activity_level }}
+
 </p>
+
+
+
+<p>
+<strong>
+Goal:
+</strong>
+
+{{ profile.goal_type }}
+
+</p>
+
+
+
+<p>
+<strong>
+Target Weight:
+</strong>
+
+{{ profile.goal_weight }}
+
+kg
+
+</p>
+
+
+
+<a href="/profile/edit">
+
+<button>
+Edit Profile
+</button>
+
+</a>
+
+
+
+</div>
+
+
+
+{% else %}
+
+
+
+<div class="card">
+
+
+<h2>
+Profile Not Created
+</h2>
+
+
+<p>
+Create your health profile to start tracking goals.
+</p>
+
+
+<a href="/profile/edit">
+
+<button>
+Create Profile
+</button>
+
+</a>
+
+
+</div>
+
+
+
+{% endif %}
+
+
+
+</div>
+
 
 {% endblock %}

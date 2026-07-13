@@ -59,6 +59,12 @@
         Foods
     </a>
 
+    
+    <a href="/profile"
+    class="{% if request.path == '/profile' %}active{% endif %}">
+        Profile
+    </a>
+
 
     <a href="/add-entry"
     class="{% if request.path == '/add-entry' %}active{% endif %}">
@@ -81,6 +87,18 @@
     </a>
 
 
+    <a href="/weight/add"
+    class="{% if request.path == '/weight/add' %}active{% endif %}">
+        Add Weight
+    </a>
+
+    <a href="/weight-history"
+    class="{% if request.path == '/weight-history' %}active{% endif %}">
+        Weight History
+    </a>
+
+
+    
 {% else %}
 
     <a href="/signup"

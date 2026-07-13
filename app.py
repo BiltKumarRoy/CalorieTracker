@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from services.calorie_service import calculate_nutrition
+from services.calorie_service import calculate_nutrition, calculate_daily_calories
 
 from flask import Flask, render_template, request, redirect, url_for
 
@@ -8,9 +8,18 @@ from werkzeug.security import generate_password_hash, check_password_hash
 
 from database.db import db
 
+from models.user_profile import UserProfile
+
 from models.user import User
 
 from models.food import Food
+
+from models.weight_entry import WeightEntry
+
+from services.progress_service import calculate_weight_progress
+
+
+
 
 from services.food_service import get_all_foods, add_food as create_food
 
@@ -129,7 +138,7 @@ def login():
 
             login_user(user)
 
-            return "Login successful"
+            return redirect(url_for("dashboard"))
 
 
         return "Invalid email or password"
@@ -145,19 +154,6 @@ def logout():
     logout_user()
 
     return redirect(url_for("home"))
-
-
-
-@app.route("/profile")
-@login_required
-def profile():
-
-    food_count = len(current_user.foods)
-
-    return render_template(
-        "profile.html",
-        food_count=food_count
-    )
 
 
 
@@ -267,6 +263,11 @@ def add_entry():
         foods=foods
     )
 
+
+@app.route("/add-food", methods=["GET", "POST"])
+@login_required
+def add_food():
+
     if request.method == "POST":
 
         name = request.form["name"].strip()
@@ -276,30 +277,17 @@ def add_entry():
         category = request.form["category"].strip()
 
 
-        if not name:
-            return "Food name cannot be empty"
-
-
-        if int(calories) <= 0:
-            return "Calories must be greater than zero"
-
-
-        if not category:
-            return "Category cannot be empty"
-
-
         create_food(
-             name,
+            name,
             int(calories),
             category,
             current_user.id
         )
+
         return redirect("/foods")
 
 
     return render_template("add_food.html")
-
-    
 
 
 
@@ -339,16 +327,73 @@ def dashboard():
     )
 
 
-    return render_template(
-        "dashboard.html",
-        entries=entries,
-        calories=total_calories,
-        protein=total_protein,
-        carbs=total_carbs,
-        fat=total_fat
+    daily_target = None
+    if current_user.profile:
+        daily_target = calculate_daily_calories(
+        current_user.profile
     )
 
 
+
+    profile = current_user.profile
+
+
+    return render_template(
+    "dashboard.html",
+    entries=entries,
+    total_calories=total_calories,
+    total_protein=total_protein,
+    total_carbs=total_carbs,
+    total_fat=total_fat,
+    daily_target=daily_target,
+    profile=profile
+)
+
+
+
+
+
+@app.route("/weight/add", methods=["GET", "POST"])
+@login_required
+def add_weight():
+
+    if request.method == "POST":
+
+        weight = request.form["weight"]
+
+        entry = WeightEntry(
+            user_id=current_user.id,
+            weight=float(weight),
+            date=datetime.utcnow().date()
+        )
+
+        db.session.add(entry)
+
+        db.session.commit()
+
+        return redirect(url_for("weight_history"))
+
+
+    return render_template("add_weight.html")
+
+
+
+
+@app.route("/weight-history")
+@login_required
+def weight_history():
+
+    entries = WeightEntry.query.filter_by(
+        user_id=current_user.id
+    ).order_by(
+        WeightEntry.date.desc()
+    ).all()
+
+
+    return render_template(
+        "weight_history.html",
+        entries=entries
+    )
 
 
 @app.route("/history")
@@ -365,6 +410,72 @@ def history():
     return render_template(
         "history.html",
         entries=entries
+    )
+
+
+
+@app.route("/profile")
+@login_required
+def profile():
+
+    profile = current_user.profile
+
+    return render_template(
+        "profile.html",
+        profile=profile
+    )
+
+
+@app.route("/profile/edit", methods=["GET", "POST"])
+@login_required
+def edit_profile():
+
+    if request.method == "POST":
+
+        age = request.form["age"]
+
+        height = request.form["height"]
+
+        activity_level = request.form["activity_level"]
+
+        goal_type = request.form["goal_type"]
+
+        goal_weight = request.form["goal_weight"]
+
+
+        if current_user.profile:
+
+            profile = current_user.profile
+
+            profile.age = int(age)
+            profile.height = float(height)
+            profile.activity_level = activity_level
+            profile.goal_type = goal_type
+            profile.goal_weight = float(goal_weight)
+
+        else:
+
+            profile = UserProfile(
+                user_id=current_user.id,
+                age=int(age),
+                height=float(height),
+                activity_level=activity_level,
+                goal_type=goal_type,
+                goal_weight=float(goal_weight)
+            )
+
+            db.session.add(profile)
+
+
+        db.session.commit()
+
+
+        return redirect(url_for("profile"))
+
+
+    return render_template(
+        "edit_profile.html",
+        profile=current_user.profile
     )
 
 

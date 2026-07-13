@@ -1,68 +1,30 @@
-/* Reset */
+/* ==============================
+   Global Reset
+============================== */
+
+* {
+    box-sizing: border-box;
+}
+
+
 body {
+
     margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #f4f6f9;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background-color: #f4f7f6;
+
     color: #333;
-}
 
-/* Navigation */
-nav {
-    background-color: #2c3e50;
-    color: white;
-    padding: 15px 30px;
-}
-
-/* Main container */
-.container {
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 20px;
-}
-
-/* Hero */
-.hero {
-    text-align: center;
-    margin-bottom: 50px;
-}
-
-.hero h1 {
-    font-size: 2.5rem;
-}
-
-.hero button {
-    background: #3498db;
-    color: white;
-    border: none;
-    padding: 12px 24px;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-/* Features */
-.features {
-    margin-top: 40px;
-}
-
-.feature-card {
-    background: white;
-    padding: 20px;
-    margin: 15px 0;
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-}
-
-/* Footer */
-footer {
-    text-align: center;
-    padding: 20px;
-    margin-top: 40px;
-    background-color: #2c3e50;
-    color: white;
 }
 
 
-/* Navigation Bar */
+
+/* ==============================
+   Navigation
+============================== */
+
 
 .navbar {
 
@@ -72,11 +34,11 @@ footer {
 
     align-items: center;
 
-    background-color: #2c3e50;
-
-    color: white;
+    background-color: #1f6f5c;
 
     padding: 15px 30px;
+
+    color: white;
 
 }
 
@@ -90,41 +52,109 @@ footer {
 }
 
 
+
+.nav-links {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+}
+
+
+
 .nav-links a {
 
     color: white;
 
     text-decoration: none;
 
-    margin-left: 20px;
+    margin-left: 15px;
 
-    padding: 8px 12px;
+    padding: 8px 14px;
 
-    border-radius: 5px;
+    border-radius: 20px;
+
+    transition: 0.3s;
 
 }
+
 
 
 .nav-links a:hover {
 
-    background-color: #34495e;
+    background-color: #155044;
 
 }
+
 
 
 .nav-links .active {
 
-    background-color: #3498db;
+    background-color: #2ecc71;
+
+    color: white;
 
 }
 
-.food-grid {
+
+
+/* ==============================
+   Main Container
+============================== */
+
+
+.container {
+
+    width: 90%;
+
+    max-width: 1000px;
+
+    margin: 30px auto;
+
+}
+
+
+
+/* ==============================
+   Cards
+============================== */
+
+
+.card {
+
+    background: white;
+
+    padding: 22px;
+
+    margin: 20px 0;
+
+    border-radius: 16px;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+
+}
+
+
+
+.card h2 {
+
+    margin-top: 0;
+
+}
+
+
+
+/* Dashboard cards */
+
+
+.dashboard-grid {
 
     display: grid;
 
     grid-template-columns: repeat(
         auto-fit,
-        minmax(200px, 1fr)
+        minmax(220px,1fr)
     );
 
     gap: 20px;
@@ -132,71 +162,247 @@ footer {
 }
 
 
-.food-card {
 
-    padding: 20px;
+/* ==============================
+   Hero Section
+============================== */
 
-    border-radius: 10px;
 
-    background-color: #f5f5f5;
+.hero {
+
+    text-align: center;
+
+    padding: 40px 20px;
 
 }
 
 
-body {
 
-    font-family: Arial, sans-serif;
+.hero h1 {
 
-    margin: 0;
+    font-size: 2.5rem;
 
-    padding: 0;
+}
+
+
+
+.hero button {
+
+    background-color: #2ecc71;
+
+    color:white;
+
+    border:none;
+
+    padding:12px 25px;
+
+    border-radius:25px;
+
+    cursor:pointer;
+
+}
+
+
+
+/* ==============================
+   Forms
+============================== */
+
+
+form {
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:15px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+
+}
+
+
+
+input,
+select {
+
+    width:100%;
+
+    padding:12px;
+
+    margin-top:8px;
+
+    margin-bottom:15px;
+
+    border:1px solid #ccc;
+
+    border-radius:8px;
+
+}
+
+
+
+button {
+
+    background:#1f6f5c;
+
+    color:white;
+
+    border:none;
+
+    padding:12px 22px;
+
+    border-radius:25px;
+
+    cursor:pointer;
+
+}
+
+
+
+button:hover {
+
+    opacity:0.9;
+
+}
+
+
+
+/* ==============================
+   Food Cards
+============================== */
+
+
+.food-grid {
+
+    display:grid;
+
+    grid-template-columns:
+
+    repeat(
+        auto-fit,
+        minmax(220px,1fr)
+    );
+
+    gap:20px;
+
+}
+
+
+
+.food-card {
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:15px;
+
+    box-shadow:
+
+    0 4px 12px rgba(0,0,0,0.08);
+
+}
+
+
+
+/* ==============================
+   Progress
+============================== */
+
+
+.progress-bar {
+
+    width:100%;
+
+    height:20px;
+
+    background:#ddd;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+}
+
+
+
+.progress-fill {
+
+    height:100%;
+
+    background:#2ecc71;
+
+}
+
+
+
+/* ==============================
+   Footer
+============================== */
+
+
+footer {
+
+    text-align:center;
+
+    padding:20px;
+
+    margin-top:40px;
+
+    background:#1f6f5c;
+
+    color:white;
+
+}
+
+
+
+/* ==============================
+   Mobile Responsive
+============================== */
+
+
+@media(max-width:700px){
+
+
+.navbar {
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+}
+
+
+.nav-links {
+
+    margin-top:15px;
+
+}
+
+
+.nav-links a {
+
+    margin-left:0;
+
+    margin-right:8px;
 
 }
 
 
 .container {
 
-    width: 90%;
-
-    max-width: 600px;
-
-    margin: auto;
+    width:95%;
 
 }
 
 
-button {
+.hero h1 {
 
-    padding: 10px 18px;
-
-    border-radius: 8px;
-
-    cursor: pointer;
+    font-size:2rem;
 
 }
 
-
-input, select {
-
-    width: 100%;
-
-    padding: 10px;
-
-    margin-top: 8px;
-
-    margin-bottom: 15px;
-
-}
-
-
-.card {
-
-    padding: 20px;
-
-    margin: 15px 0;
-
-    border-radius: 15px;
-
-    background: #f5f5f5;
 
 }

@@ -3,23 +3,62 @@
 
 {% block content %}
 
-<h1>Dashboard</h1>
+<div class="container">
 
 
-<h2>Today's Progress</h2>
+<h1>
+Dashboard
+</h1>
 
+
+<!-- Calories Card -->
 
 <div class="card">
 
-<h3>
-Calories
-</h3>
+<h2>
+Today's Calories
+</h2>
+
+
+<h1>
+{{ total_calories }}
+
+{% if daily_target %}
+
+/ {{ daily_target }}
+
+{% endif %}
+
+kcal
+
+</h1>
+
+
+{% if daily_target %}
 
 <p>
-{{ calories }} kcal
+Remaining:
+
+{{ daily_target - total_calories }}
+
+kcal
 </p>
 
+{% endif %}
+
+
 </div>
+
+
+
+<!-- Nutrition Summary -->
+
+<h2>
+Nutrition Today
+</h2>
+
+
+<div class="dashboard-grid">
 
 
 <div class="card">
@@ -29,10 +68,11 @@ Protein
 </h3>
 
 <p>
-{{ protein }} g
+{{ total_protein }} g
 </p>
 
 </div>
+
 
 
 <div class="card">
@@ -42,10 +82,11 @@ Carbs
 </h3>
 
 <p>
-{{ carbs }} g
+{{ total_carbs }} g
 </p>
 
 </div>
+
 
 
 <div class="card">
@@ -55,39 +96,39 @@ Fat
 </h3>
 
 <p>
-{{ fat }} g
+{{ total_fat }} g
 </p>
 
 </div>
 
 
-<div>
-    Protein:
-    {{ protein }} g
-</div>
-
-
-<div>
-    Carbs:
-    {{ carbs }} g
-</div>
-
-
-<div>
-    Fat:
-    {{ fat }} g
 </div>
 
 
 
-<h2>Today's Meals</h2>
+
+
+<!-- Meals -->
+
+<div class="card">
+
+
+<h2>
+Today's Meals
+</h2>
+
+
+{% if entries %}
 
 
 {% for entry in entries %}
 
+
 <p>
 
+<strong>
 {{ entry.meal_type }}
+</strong>
 
 -
 
@@ -97,11 +138,85 @@ Fat
 
 {{ entry.calories_consumed }} kcal
 
+
 </p>
 
 
 {% endfor %}
 
+
+{% else %}
+
+
+<p>
+No meals added today.
+</p>
+
+
+{% endif %}
+
+
+</div>
+
+
+
+
+
+<!-- Health Goal -->
+
+
+<div class="card">
+
+
+<h2>
+Health Goal
+</h2>
+
+
+
+{% if profile %}
+
+
+<p>
+Goal:
+
+{{ profile.goal_type }}
+
+</p>
+
+
+<p>
+Target Weight:
+
+{{ profile.goal_weight }} kg
+
+</p>
+
+
+<p>
+Activity Level:
+
+{{ profile.activity_level }}
+
+</p>
+
+
+{% else %}
+
+
+<p>
+Complete your profile to see goals.
+</p>
+
+
+{% endif %}
+
+
+</div>
+
+
+
+</div>
 
 
 {% endblock %}

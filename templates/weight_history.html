@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+Weight History
+{% endblock %}
+
+
+
+{% block content %}
+
+
+<div class="container">
+
+
+<h1>
+Weight Progress
+</h1>
+
+
+
+<div class="card">
+
+
+<h2>
+Weight History
+</h2>
+
+
+
+{% if entries %}
+
+
+
+{% for entry in entries %}
+
+
+<div class="card">
+
+
+<h3>
+{{ entry.weight }} kg
+</h3>
+
+
+<p>
+Date:
+{{ entry.date }}
+</p>
+
+
+</div>
+
+
+
+{% endfor %}
+
+
+
+{% else %}
+
+
+<div class="card">
+
+<p>
+No weight records found.
+</p>
+
+</div>
+
+
+{% endif %}
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+{% endblock %}

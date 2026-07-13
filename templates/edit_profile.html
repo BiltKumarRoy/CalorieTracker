@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+Edit Profile
+{% endblock %}
+
+
+
+{% block content %}
+
+
+<div class="container">
+
+
+<h1>
+Edit Health Profile
+</h1>
+
+
+
+<div class="card">
+
+
+<form method="POST">
+
+
+<label>
+Age
+</label>
+
+<input
+type="number"
+name="age"
+placeholder="Enter your age"
+value="{{ profile.age if profile else '' }}"
+required>
+
+
+
+<label>
+Height (cm)
+</label>
+
+<input
+type="number"
+step="0.1"
+name="height"
+placeholder="Enter height in cm"
+value="{{ profile.height if profile else '' }}"
+required>
+
+
+
+<label>
+Activity Level
+</label>
+
+
+<select name="activity_level">
+
+
+<option value="Low"
+{% if profile and profile.activity_level == "Low" %}
+selected
+{% endif %}
+>
+Low
+</option>
+
+
+
+<option value="Moderate"
+{% if profile and profile.activity_level == "Moderate" %}
+selected
+{% endif %}
+>
+Moderate
+</option>
+
+
+
+<option value="High"
+{% if profile and profile.activity_level == "High" %}
+selected
+{% endif %}
+>
+High
+</option>
+
+
+</select>
+
+
+
+
+<label>
+Goal
+</label>
+
+
+<select name="goal_type">
+
+
+<option value="Weight Gain"
+{% if profile and profile.goal_type == "Weight Gain" %}
+selected
+{% endif %}
+>
+Weight Gain
+</option>
+
+
+
+<option value="Weight Loss"
+{% if profile and profile.goal_type == "Weight Loss" %}
+selected
+{% endif %}
+>
+Weight Loss
+</option>
+
+
+
+<option value="Maintenance"
+{% if profile and profile.goal_type == "Maintenance" %}
+selected
+{% endif %}
+>
+Maintenance
+</option>
+
+
+</select>
+
+
+
+
+<label>
+Target Weight (kg)
+</label>
+
+
+<input
+type="number"
+step="0.1"
+name="goal_weight"
+placeholder="Example: 70"
+value="{{ profile.goal_weight if profile else '' }}"
+required>
+
+
+
+<button type="submit">
+Save Profile
+</button>
+
+
+
+</form>
+
+
+</div>
+
+
+</div>
+
+
+
+{% endblock %}

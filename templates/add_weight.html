@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+Add Weight
+{% endblock %}
+
+
+
+{% block content %}
+
+
+<div class="container">
+
+
+<h1>
+Add Weight
+</h1>
+
+
+
+<div class="card">
+
+
+<h2>
+Track Your Weight
+</h2>
+
+
+
+<form method="POST">
+
+
+<label>
+Current Weight (kg)
+</label>
+
+
+<input
+type="number"
+step="0.1"
+name="weight"
+placeholder="Example: 55.5"
+required
+>
+
+
+
+<button type="submit">
+Save Weight
+</button>
+
+
+
+</form>
+
+
+</div>
+
+
+</div>
+
+
+
+{% endblock %}
